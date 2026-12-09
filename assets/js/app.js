@@ -60,7 +60,8 @@ function getFilteredEmployees() {
       emp.role.toLowerCase().includes(query) ||
       emp.department.toLowerCase().includes(query) ||
       (emp.email || "").toLowerCase().includes(query) ||
-      (emp.phone || "").toLowerCase().includes(query)
+      (emp.phone || "").toLowerCase().includes(query) ||
+      (emp.hireDate || "").toLowerCase().includes(query)
   );
 }
 
