@@ -442,6 +442,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 440px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   background-color: var(--surface);
   border-radius: var(--radius);
   padding: 1.5rem;
