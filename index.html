@@ -126,6 +126,15 @@
               placeholder="Search by name, role, department, email, phone, or hire date..."
               aria-label="Search employees"
             />
+            <select id="sort-select" class="sort-select" aria-label="Sort employees">
+              <option value="id-asc">Sort: Employee ID</option>
+              <option value="name-asc">Name: A-Z</option>
+              <option value="name-desc">Name: Z-A</option>
+              <option value="department-asc">Department: A-Z</option>
+              <option value="status-asc">Status: A-Z</option>
+              <option value="hire-date-asc">Hire Date: Earliest</option>
+              <option value="hire-date-desc">Hire Date: Latest</option>
+            </select>
             <button id="toolbar-add-btn" class="btn btn-primary" type="button">
               + Add Employee
             </button>

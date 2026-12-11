@@ -9,12 +9,14 @@ const state = {
   employees: [...initialEmployees],
   isLoggedIn: false,
   searchQuery: "",
+  sortBy: "id-asc",
 };
 
 const elements = {
   tableBody: document.getElementById("employee-table-body"),
   emptyState: document.getElementById("empty-state"),
   searchInput: document.getElementById("search-input"),
+  sortSelect: document.getElementById("sort-select"),
   statTotal: document.getElementById("stat-total"),
   statDepartments: document.getElementById("stat-departments"),
   statActive: document.getElementById("stat-active"),
@@ -52,17 +54,42 @@ function renderAuth() {
 
 function getFilteredEmployees() {
   const query = state.searchQuery.trim().toLowerCase();
-  if (!query) return state.employees;
+  const filtered = query
+    ? state.employees.filter(
+        (emp) =>
+          emp.name.toLowerCase().includes(query) ||
+          emp.role.toLowerCase().includes(query) ||
+          emp.department.toLowerCase().includes(query) ||
+          (emp.email || "").toLowerCase().includes(query) ||
+          (emp.phone || "").toLowerCase().includes(query) ||
+          (emp.hireDate || "").toLowerCase().includes(query)
+      )
+    : [...state.employees];
 
-  return state.employees.filter(
-    (emp) =>
-      emp.name.toLowerCase().includes(query) ||
-      emp.role.toLowerCase().includes(query) ||
-      emp.department.toLowerCase().includes(query) ||
-      (emp.email || "").toLowerCase().includes(query) ||
-      (emp.phone || "").toLowerCase().includes(query) ||
-      (emp.hireDate || "").toLowerCase().includes(query)
-  );
+  const collator = new Intl.Collator(undefined, { sensitivity: "base" });
+
+  return filtered.sort((a, b) => {
+    switch (state.sortBy) {
+      case "name-desc":
+        return collator.compare(b.name, a.name);
+      case "department-asc":
+        return collator.compare(a.department, b.department);
+      case "status-asc":
+        return collator.compare(a.status, b.status);
+      case "hire-date-asc":
+      case "hire-date-desc": {
+        if (!a.hireDate && !b.hireDate) return 0;
+        if (!a.hireDate) return 1;
+        if (!b.hireDate) return -1;
+        const result = a.hireDate.localeCompare(b.hireDate);
+        return state.sortBy === "hire-date-desc" ? -result : result;
+      }
+      case "name-asc":
+      default:
+        if (state.sortBy === "name-asc") return collator.compare(a.name, b.name);
+        return a.id - b.id;
+    }
+  });
 }
 
 function createCell(text, className = "") {
@@ -201,6 +228,11 @@ function bindEvents() {
 
   elements.searchInput.addEventListener("input", (event) => {
     state.searchQuery = event.target.value;
+    renderTable();
+  });
+
+  elements.sortSelect.addEventListener("change", (event) => {
+    state.sortBy = event.target.value;
     renderTable();
   });
 
