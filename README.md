@@ -8,5 +8,6 @@ This is my first Git practice project.
 - Add Employee
 - Update Employee
 - Delete Employee
+- Employee Directory Sorting
 
 - Employee Logout
