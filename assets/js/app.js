@@ -28,6 +28,9 @@ const elements = {
   empName: document.getElementById("emp-name"),
   empRole: document.getElementById("emp-role"),
   empDept: document.getElementById("emp-dept"),
+  empEmail: document.getElementById("emp-email"),
+  empPhone: document.getElementById("emp-phone"),
+  empHireDate: document.getElementById("emp-hire-date"),
   empStatus: document.getElementById("emp-status"),
 };
 
@@ -55,7 +58,10 @@ function getFilteredEmployees() {
     (emp) =>
       emp.name.toLowerCase().includes(query) ||
       emp.role.toLowerCase().includes(query) ||
-      emp.department.toLowerCase().includes(query)
+      emp.department.toLowerCase().includes(query) ||
+      (emp.email || "").toLowerCase().includes(query) ||
+      (emp.phone || "").toLowerCase().includes(query) ||
+      (emp.hireDate || "").toLowerCase().includes(query)
   );
 }
 
@@ -78,6 +84,9 @@ function renderTable() {
     tr.appendChild(createCell(emp.name));
     tr.appendChild(createCell(emp.role));
     tr.appendChild(createCell(emp.department));
+    tr.appendChild(createCell(emp.email || "—"));
+    tr.appendChild(createCell(emp.phone || "—"));
+    tr.appendChild(createCell(emp.hireDate || "—"));
 
     const statusTd = document.createElement("td");
     const statusPill = document.createElement("span");
@@ -125,6 +134,9 @@ function openModal(employee = null) {
     elements.empName.value = employee.name;
     elements.empRole.value = employee.role;
     elements.empDept.value = employee.department;
+    elements.empEmail.value = employee.email || "";
+    elements.empPhone.value = employee.phone || "";
+    elements.empHireDate.value = employee.hireDate || "";
     elements.empStatus.value = employee.status;
   } else {
     elements.modalTitle.textContent = "Add Employee";
@@ -157,6 +169,9 @@ function handleFormSubmit(event) {
     name: elements.empName.value.trim(),
     role: elements.empRole.value.trim(),
     department: elements.empDept.value.trim(),
+    email: elements.empEmail.value.trim(),
+    phone: elements.empPhone.value.trim(),
+    hireDate: elements.empHireDate.value,
     status: elements.empStatus.value,
   };
 
